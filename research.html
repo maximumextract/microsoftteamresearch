@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>COM 341 – Research Process Timeline</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Optional Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0b1020;
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.12);
+      --accent-strong: #a855f7;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --card-border: rgba(148, 163, 184, 0.35);
+      --timeline-line: rgba(148, 163, 184, 0.5);
+      --step-size: 34px;
+      --radius-xl: 1.5rem;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.85);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.15), transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(139, 92, 246, 0.18), transparent 55%),
+        var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 40px 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      box-shadow: 0 0 12px rgba(129, 140, 248, 0.8);
+    }
+
+    h1 {
+      font-size: clamp(28px, 3vw, 34px);
+      margin-top: 16px;
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    /* TIMELINE */
+
+    .timeline {
+      position: relative;
+      margin-top: 40px;
+      padding: 12px 0 24px;
+    }
+
+    /* central line */
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        to bottom,
+        transparent,
+        var(--timeline-line),
+        transparent
+      );
+    }
+
+    .timeline-item {
+      position: relative;
+      display: flex;
+      justify-content: flex-start;
+      margin-bottom: 40px;
+    }
+
+    .timeline-item:nth-child(even) {
+      justify-content: flex-end;
+    }
+
+    .timeline-card {
+      position: relative;
+      width: min(480px, 100%);
+      background: radial-gradient(circle at 0 0, rgba(148, 163, 184, 0.15), transparent 55%),
+                  radial-gradient(circle at 100% 100%, rgba(55, 48, 163, 0.18), transparent 55%),
+                  rgba(15, 23, 42, 0.92);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow-soft);
+      padding: 18px 20px 18px 22px;
+      backdrop-filter: blur(18px);
+      z-index: 2;
+    }
+
+    .timeline-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-strong);
+      margin-bottom: 6px;
+    }
+
+    .timeline-title {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .timeline-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .timeline-body {
+      font-size: 14px;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .timeline-body ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .timeline-body li {
+      margin-bottom: 4px;
+    }
+
+    /* Step circle on the central line */
+    .timeline-step {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: var(--step-size);
+      height: var(--step-size);
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #e5e7eb, #c4b5fd);
+      box-shadow:
+        0 0 10px rgba(129, 140, 248, 0.9),
+        0 0 35px rgba(79, 70, 229, 0.8);
+      border: 3px solid var(--bg-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #111827;
+      z-index: 3;
+    }
+
+    .timeline-step::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: inherit;
+      background: conic-gradient(
+        from 180deg,
+        rgba(79, 70, 229, 0.3),
+        rgba(248, 250, 252, 0.9),
+        rgba(168, 85, 247, 0.5),
+        rgba(79, 70, 229, 0.3)
+      );
+      mix-blend-mode: overlay;
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .timeline-step span {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Connector from step to card */
+    .timeline-item:nth-child(odd) .timeline-card::before,
+    .timeline-item:nth-child(even) .timeline-card::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 32px;
+      height: 1px;
+      background: radial-gradient(circle, rgba(148, 163, 184, 0.9), transparent);
+      opacity: 0.9;
+    }
+
+    .timeline-item:nth-child(odd) .timeline-card::before {
+      right: -32px;
+    }
+
+    .timeline-item:nth-child(even) .timeline-card::before {
+      left: -32px;
+    }
+
+    /* “Slide deck” footer */
+    .footer-note {
+      margin-top: 32px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .footer-note span {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    /* Responsive */
+    @media (max-width: 780px) {
+      body {
+        padding: 20px 12px 32px;
+      }
+
+      .timeline::before {
+        left: 20px;
+      }
+
+      .timeline-item,
+      .timeline-item:nth-child(even) {
+        justify-content: flex-start;
+        padding-left: 40px;
+      }
+
+      .timeline-step {
+        left: 20px;
+        transform: translate(-50%, -50%);
+      }
+
+      .timeline-card {
+        width: 100%;
+      }
+
+      .timeline-item:nth-child(odd) .timeline-card::before,
+      .timeline-item:nth-child(even) .timeline-card::before {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="tag">
+        <div class="tag-dot"></div>
+        COM 341 • Team Research Process
+      </div>
+      <h1>Microsoft Operations Research Timeline</h1>
+      <p class="subtitle">
+        A step-by-step visual of how our team selected Microsoft, conducted research, used AI ethically,
+        and built our final presentation.
+      </p>
+    </header>
+
+    <section class="timeline">
+      <!-- 1: Team Research Timeline and Approach -->
+      <article class="timeline-item">
+        <div class="timeline-step"><span>1</span></div>
+        <div class="timeline-card">
+          <div class="timeline-label">Kickoff</div>
+          <h2 class="timeline-title">Team Research Timeline & Approach</h2>
+          <p class="timeline-meta">October 10 – Initial Meeting</p>
+          <div class="timeline-body">
+            Our team met on October 10th to choose both our organization and operational theme.
+            After considering several options, we selected <strong>Microsoft</strong> because of its strong
+            alignment with quality management and operations strategy. We:
+            <ul>
+              <li>Agreed on Microsoft as our focal organization</li>
+              <li>Outlined key topics: quality practices, competitive priorities, process strategy</li>
+              <li>Delegated roles and slide sections to each team member</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2: Individual & Asynchronous Research -->
+      <article class="timeline-item">
+        <div class="timeline-step"><span>2</span></div>
+        <div class="timeline-card">
+          <div class="timeline-label">Deep Dive</div>
+          <h2 class="timeline-title">Individual & Asynchronous Research</h2>
+          <p class="timeline-meta">Independent work after October 10</p>
+          <div class="timeline-body">
+            Each team member conducted asynchronous research using trusted academic and practitioner
+            sources. Our primary research tools were:
+            <ul>
+              <li>Google Scholar</li>
+              <li>UVic Library databases</li>
+              <li>Microsoft’s official website, product documentation, sustainability reports, and investor materials</li>
+            </ul>
+            We focused on finding evidence for Microsoft’s real operational practices and noted patterns
+            that appeared across multiple sources.
+          </div>
+        </div>
+      </article>
+
+      <!-- 3: Collaborative Knowledge Sharing -->
+      <article class="timeline-item">
+        <div class="timeline-step"><span>3</span></div>
+        <div class="timeline-card">
+          <div class="timeline-label">Synthesis</div>
+          <h2 class="timeline-title">Collaborative Knowledge Sharing</h2>
+          <p class="timeline-meta">Follow-up team meeting</p>
+          <div class="timeline-body">
+            We met again the next day to share findings, compare interpretations, and exchange relevant
+            sources. Together, we:
+            <ul>
+              <li>Consolidated overlapping insights from different articles</li>
+              <li>Aligned our sections so the story flowed logically</li>
+              <li>Ensured topic coverage was balanced across the team</li>
+            </ul>
+            This step helped deepen our understanding of Microsoft’s operations and kept the presentation
+            consistent in tone and depth.
+          </div>
+        </div>
+      </article>
+
+      <!-- 4: AI Usage -->
+      <article class="timeline-item">
+        <div class="timeline-step"><span>4</span></div>
+        <div class="timeline-card">
+          <div class="timeline-label">AI Support</div>
+          <h2 class="timeline-title">AI Usage (Ethical & Verified)</h2>
+          <p class="timeline-meta">Reading aid only</p>
+          <div class="timeline-body">
+            We used AI tools in a limited, ethical way to support our research:
+            <ul>
+              <li>Some academic articles were long and dense, so we used AI to generate short summaries of key sections.</li>
+              <li>We always went back to the original articles to confirm accuracy, check citations, and verify the summaries.</li>
+              <li>AI was <strong>not</strong> used to write slide content; it only helped us read more efficiently.</li>
+              <li>All information in our presentation ultimately comes from verified, original sources.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5: Slide Development & Integration -->
+      <article class="timeline-item">
+        <div class="timeline-step"><span>5</span></div>
+        <div class="timeline-card">
+          <div class="timeline-label">Build</div>
+          <h2 class="timeline-title">Slide Development & Integration</h2>
+          <p class="timeline-meta">Drafting & Refinement</p>
+          <div class="timeline-body">
+            Once research was complete, each member drafted their assigned slides. We then met to:
+            <ul>
+              <li>Combine individual slides into a unified deck</li>
+              <li>Edit for clarity, visual consistency, and flow</li>
+              <li>Cross-check in-slide citations and supporting evidence</li>
+              <li>Ensure every claim was backed by a research source</li>
+              <li>Add a complete reference list and this research process outline</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6: Rehearsal -->
+      <article class="timeline-item">
+        <div class="timeline-step"><span>6</span></div>
+        <div class="timeline-card">
+          <div class="timeline-label">Delivery</div>
+          <h2 class="timeline-title">Rehearsal & Final Prep</h2>
+          <p class="timeline-meta">Pre-presentation</p>
+          <div class="timeline-body">
+            Finally, we rehearsed the presentation together to:
+            <ul>
+              <li>Practice smooth transitions between speakers</li>
+              <li>Balance speaking time across team members</li>
+              <li>Prepare for Q&amp;A by anticipating likely questions</li>
+              <li>Share additional sources to strengthen any weaker areas</li>
+            </ul>
+            This helped us present a coherent, well-supported view of Microsoft’s operations in class.
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <div class="footer-note">
+      <span>Designed as a visual appendix slide for our COM 341 team presentation.</span>
+    </div>
+  </div>
+</body>
+</html>
